@@ -1,5 +1,8 @@
-input = { SOI ~ list ~ EOI }
-list = { insect ~ ("," ~ insect)* }
+input = { SOI ~ (list | expression) ~ EOI }
+list = { insect ~ ("," ~ insect)+ }
+
+// TODO: Add operators and parenthesized expressions.
+expression = { insect }
 
 insect = _{ ant | cockroach | wasp | bee }
 ant = { "ant" }

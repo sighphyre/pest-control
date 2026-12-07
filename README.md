@@ -1,12 +1,18 @@
-# Step 5 · Pass in context
+# Step 6 · Add Pratt parsing
 
-Update the scorer so the boxed closure accepts a `&Context`. The context has an
-`area` string and an `is_holiday` flag. Double the score when the area is exactly
-`USA`, and double it again if `is_holiday` is true.
+Extend the scorer to accept expressions made of insects, `+`, `*`, and parentheses.
+Use Pest's `PrattParser` with left-associative operators. Multiplication binds tighter
+than addition, and parentheses group a subexpression. Keep the comma-separated list
+syntax from earlier steps as another valid input.
 
-For an input that scores 3, the same closure should return 3 for a regular day
-outside the USA, 6 for a regular day in the USA, 6 for a holiday outside the USA,
-and 12 for a holiday in the USA. Invalid input still fails when creating the scorer.
+With neither context multiplier active, `ant + cockroach * wasp` scores 7 and
+`(ant + cockroach) * wasp` scores 9. Apply the existing context multipliers once
+to the result of the whole expression. A USA holiday gives 28 and 36 respectively.
+Invalid expressions give a Pest parse error when creating the scorer.
+
+Extend the grammar to produce an expression's operands and operators in source
+order. Then implement `score_expression` to evaluate those pairs, including
+grouped expressions.
 
 ## Run the tests
 

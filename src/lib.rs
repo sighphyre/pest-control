@@ -1,4 +1,5 @@
 use pest::Parser;
+use pest::iterators::Pair;
 use pest_derive::Parser;
 
 #[derive(Parser)]
@@ -9,12 +10,22 @@ pub type ParseError = pest::error::Error<Rule>;
 
 pub fn score(input: &str) -> Result<i32, ParseError> {
     let entry = InsectParser::parse(Rule::input, input)?.next().unwrap();
-    let list = entry.into_inner().next().unwrap();
+    let body = entry.into_inner().next().unwrap();
 
-    Ok(list
-        .into_inner()
-        .map(|insect| insect_score(insect.as_rule()))
-        .sum())
+    let total = match body.as_rule() {
+        Rule::list => body
+            .into_inner()
+            .map(|insect| insect_score(insect.as_rule()))
+            .sum(),
+        Rule::expression => score_expression(body),
+        _ => unreachable!("expected a list or expression"),
+    };
+
+    Ok(total)
+}
+
+fn score_expression(_expression: Pair<'_, Rule>) -> i32 {
+    todo!("evaluate a Pratt expression")
 }
 
 fn insect_score(rule: Rule) -> i32 {

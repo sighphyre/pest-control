@@ -1,2 +1,1 @@
-// TODO: Match an ant between the input boundaries.
-input = { SOI ~ EOI }
+input = { SOI ~ "ant" ~ EOI }

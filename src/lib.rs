@@ -26,3 +26,10 @@ fn insect_score(rule: Rule) -> i32 {
         _ => unreachable!("expected an insect rule"),
     }
 }
+
+pub type Scorer = Box<dyn Fn() -> i32>;
+
+pub fn scorer(input: &str) -> Result<Scorer, ParseError> {
+    let _total = score(input)?;
+    todo!("return a boxed scorer")
+}

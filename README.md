@@ -1,12 +1,11 @@
-# Step 3 · Score a list
+# Step 4 · Return a scorer
 
-Implement `score` for one or more comma-separated insects. Sum the scores for
-`ant` (1), `cockroach` (2), `wasp` (3), and `bee` (-1).
-For example, `ant, cockroach, wasp, bee` scores 5.
+Implement `scorer` so it returns a boxed `Fn() -> i32`. Reuse the list syntax
+and scores from Step 3. Callers should be able to call the same scorer repeatedly
+and keep using it after the input string is dropped.
 
-Allow whitespace around items and commas. Return a Pest parse error if any item
-is unknown or missing, including an empty list or a trailing comma. Extend the
-grammar before turning the parsed insects into a total.
+Return a Pest parse error immediately on invalid input. For example, `scorer("ant, moth")`
+returns an error, while the scorer for `ant, wasp, bee` returns 3 on every call.
 
 ## Run the tests
 

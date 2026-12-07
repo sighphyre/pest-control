@@ -1,18 +1,30 @@
-use pest_control::catch;
+use pest_control::score;
 
 #[test]
-fn catches_an_ant() {
-    assert_eq!(catch("ant"), Ok(true));
+fn scores_each_insect() {
+    for (insect, points) in [("ant", 1), ("cockroach", 2), ("wasp", 3), ("bee", -1)] {
+        assert_eq!(score(insect), Ok(points));
+    }
 }
 
 #[test]
-fn leaves_a_bee() {
-    assert_eq!(catch("bee"), Ok(false));
+fn sums_the_entire_list() {
+    assert_eq!(score("ant,cockroach,wasp,bee"), Ok(5));
+    assert_eq!(score("  bee , ant 	"), Ok(0));
+    assert_eq!(score("bee,bee"), Ok(-2));
 }
 
 #[test]
-fn reports_invalid_input() {
-    for input in ["ants", "fireant", "bees", "wasp", ""] {
-        assert!(catch(input).is_err(), "{input:?}");
+fn rejects_invalid_lists() {
+    for input in [
+        "ant, moth",
+        "ant, bees",
+        "ant,",
+        ",bee",
+        "ant,,bee",
+        "ant bee",
+        "",
+    ] {
+        assert!(score(input).is_err(), "{input:?}");
     }
 }

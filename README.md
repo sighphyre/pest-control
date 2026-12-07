@@ -1,8 +1,12 @@
-# Step 2 · Return a catch result
+# Step 3 · Score a list
 
-Extend the grammar to recognize `ant` and `bee`, then implement `catch`.
-A successful parse gives `Ok(true)` for an ant and `Ok(false)` for a bee.
-Unknown insects, partial matches, and empty input give a Pest parse error.
+Implement `score` for one or more comma-separated insects. Sum the scores for
+`ant` (1), `cockroach` (2), `wasp` (3), and `bee` (-1).
+For example, `ant, cockroach, wasp, bee` scores 5.
+
+Allow whitespace around items and commas. Return a Pest parse error if any item
+is unknown or missing, including an empty list or a trailing comma. Extend the
+grammar before turning the parsed insects into a total.
 
 ## Run the tests
 

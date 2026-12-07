@@ -1,12 +1,28 @@
+use pest::Parser;
 use pest_derive::Parser;
 
-#[allow(dead_code)]
 #[derive(Parser)]
 #[grammar = "insects.pest"]
 struct InsectParser;
 
 pub type ParseError = pest::error::Error<Rule>;
 
-pub fn score(_input: &str) -> Result<i32, ParseError> {
-    todo!("score a list of insects")
+pub fn score(input: &str) -> Result<i32, ParseError> {
+    let entry = InsectParser::parse(Rule::input, input)?.next().unwrap();
+    let list = entry.into_inner().next().unwrap();
+
+    Ok(list
+        .into_inner()
+        .map(|insect| insect_score(insect.as_rule()))
+        .sum())
+}
+
+fn insect_score(rule: Rule) -> i32 {
+    match rule {
+        Rule::ant => 1,
+        Rule::cockroach => 2,
+        Rule::wasp => 3,
+        Rule::bee => -1,
+        _ => unreachable!("expected an insect rule"),
+    }
 }

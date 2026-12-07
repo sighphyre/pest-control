@@ -1,6 +1,5 @@
 input = { SOI ~ list ~ EOI }
-// TODO: Allow multiple insects separated by commas.
-list = { insect }
+list = { insect ~ ("," ~ insect)* }
 
 insect = _{ ant | cockroach | wasp | bee }
 ant = { "ant" }

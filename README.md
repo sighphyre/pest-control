@@ -3,6 +3,8 @@
 Six small Rust exercises using Pest. Start by recognizing an insect, then turn parsed input
 into scores, reusable closures, and arithmetic expressions with operator precedence.
 
+For an introduction to grammars and parsers, read the [Pest book](https://pest.rs/book/intro.html#about-this-book).
+
 You'll need a Rust toolchain with Cargo and support for the 2024 edition.
 Cargo uses the lockfile on the exercise branches to install dependencies.
 

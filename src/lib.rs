@@ -27,9 +27,14 @@ fn insect_score(rule: Rule) -> i32 {
     }
 }
 
-pub type Scorer = Box<dyn Fn() -> i32>;
+pub struct Context<'a> {
+    pub area: &'a str,
+    pub is_holiday: bool,
+}
+
+pub type Scorer = Box<dyn Fn(&Context<'_>) -> i32>;
 
 pub fn scorer(input: &str) -> Result<Scorer, ParseError> {
-    let total = score(input)?;
-    Ok(Box::new(move || total))
+    let _total = score(input)?;
+    todo!("apply the scoring context")
 }

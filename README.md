@@ -1,11 +1,12 @@
-# Step 4 · Return a scorer
+# Step 5 · Pass in context
 
-Implement `scorer` so it returns a boxed `Fn() -> i32`. Reuse the list syntax
-and scores from Step 3. Callers should be able to call the same scorer repeatedly
-and keep using it after the input string is dropped.
+Update the scorer so the boxed closure accepts a `&Context`. The context has an
+`area` string and an `is_holiday` flag. Double the score when the area is exactly
+`USA`, and double it again if `is_holiday` is true.
 
-Return a Pest parse error immediately on invalid input. For example, `scorer("ant, moth")`
-returns an error, while the scorer for `ant, wasp, bee` returns 3 on every call.
+For an input that scores 3, the same closure should return 3 for a regular day
+outside the USA, 6 for a regular day in the USA, 6 for a holiday outside the USA,
+and 12 for a holiday in the USA. Invalid input still fails when creating the scorer.
 
 ## Run the tests
 

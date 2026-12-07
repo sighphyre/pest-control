@@ -1,18 +1,17 @@
-use pest_control::scorer;
+use pest_control::{Context, scorer};
 
 #[test]
-fn returns_a_reusable_scorer() {
-    let input = String::from("ant, wasp, bee");
-    let calculate = scorer(&input).unwrap();
-    drop(input);
+fn applies_all_context_combinations_to_one_scorer() {
+    let calculate = scorer("ant, wasp, bee").unwrap();
 
-    assert_eq!(calculate(), 3);
-    assert_eq!(calculate(), 3);
-}
-
-#[test]
-fn preserves_negative_scores() {
-    assert_eq!(scorer("bee, bee").unwrap()(), -2);
+    for (area, is_holiday, expected) in [
+        ("ZAF", false, 3),
+        ("USA", false, 6),
+        ("ZAF", true, 6),
+        ("USA", true, 12),
+    ] {
+        assert_eq!(calculate(&Context { area, is_holiday }), expected);
+    }
 }
 
 #[test]

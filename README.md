@@ -1,9 +1,8 @@
-# Step 1 · Recognize an ant
+# Step 2 · Return a catch result
 
-Implement `parse` and finish the `input` rule in `src/insects.pest`. Recognize the whole
-input as the exact string `ant`. Use the `pest::Parser` trait to call the parser.
-Return `Ok(())` for `ant` and a Pest parse error for
-`fireant`, `ants`, and `bees`.
+Extend the grammar to recognize `ant` and `bee`, then implement `catch`.
+A successful parse gives `Ok(true)` for an ant and `Ok(false)` for a bee.
+Unknown insects, partial matches, and empty input give a Pest parse error.
 
 ## Run the tests
 

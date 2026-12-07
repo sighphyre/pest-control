@@ -1,1 +1,4 @@
-input = { SOI ~ "ant" ~ EOI }
+input = { SOI ~ insect ~ EOI }
+// TODO: Recognize a bee as well.
+insect = { ant }
+ant = { "ant" }

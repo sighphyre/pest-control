@@ -1,13 +1,18 @@
-use pest_control::parse;
+use pest_control::catch;
 
 #[test]
-fn recognizes_ant() {
-    assert!(parse("ant").is_ok());
+fn catches_an_ant() {
+    assert_eq!(catch("ant"), Ok(true));
 }
 
 #[test]
-fn rejects_other_input() {
-    for input in ["fireant", "ants", "bees", "", "ant ", "Ant"] {
-        assert!(parse(input).is_err(), "{input:?}");
+fn leaves_a_bee() {
+    assert_eq!(catch("bee"), Ok(false));
+}
+
+#[test]
+fn reports_invalid_input() {
+    for input in ["ants", "fireant", "bees", "wasp", ""] {
+        assert!(catch(input).is_err(), "{input:?}");
     }
 }

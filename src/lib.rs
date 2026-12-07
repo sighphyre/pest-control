@@ -1,13 +1,12 @@
-use pest::Parser;
 use pest_derive::Parser;
 
+#[allow(dead_code)]
 #[derive(Parser)]
 #[grammar = "insects.pest"]
 struct InsectParser;
 
 pub type ParseError = pest::error::Error<Rule>;
 
-pub fn parse(input: &str) -> Result<(), ParseError> {
-    InsectParser::parse(Rule::input, input)?;
-    Ok(())
+pub fn catch(_input: &str) -> Result<bool, ParseError> {
+    todo!("return the catch result")
 }

@@ -35,6 +35,10 @@ pub struct Context<'a> {
 pub type Scorer = Box<dyn Fn(&Context<'_>) -> i32>;
 
 pub fn scorer(input: &str) -> Result<Scorer, ParseError> {
-    let _total = score(input)?;
-    todo!("apply the scoring context")
+    let total = score(input)?;
+    Ok(Box::new(move |context| {
+        let area_multiplier = if context.area == "USA" { 2 } else { 1 };
+        let holiday_multiplier = if context.is_holiday { 2 } else { 1 };
+        total * area_multiplier * holiday_multiplier
+    }))
 }
